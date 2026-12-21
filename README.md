@@ -1,34 +1,30 @@
 # Backlog
 
-Personal Gaming Library & Journal. A local-first Progressive Web App built with HTML, CSS, vanilla JavaScript and IndexedDB.
+Personal gaming library and journal. The primary project is now a **native Android application** built with Kotlin and Jetpack Compose.
 
-## Run and deploy
-Backlog must be served from an HTTPS origin (or localhost for development) for service workers and PWA installation. It is designed for static hosting; no Node.js, npm, local server or desktop installation is required.
+## Android build
 
-### GitHub Pages
-1. Open repository Settings.
-2. Open **Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select **main** and **/(root)**, then Save.
-5. Wait for deployment and open the published URL in Chrome or Edge. Use the browser's install option on Android or Windows.
+The repository builds a debug APK automatically through GitHub Actions.
 
-Opening `index.html` through `file://` does not enable PWA installation or offline support.
+1. Open the **Actions** tab.
+2. Select **Build Backlog Android APK**.
+3. Open the latest successful run.
+4. Under **Artifacts**, download **Backlog-debug-apk**.
+5. Extract the ZIP and install `app-debug.apk` on your Android device.
 
-## Data and privacy
-Game records and uploaded images are stored in IndexedDB in the browser on the device. The repository and static host serve only application files. Clearing browser site data can erase the library, so export backups regularly. Backups are JSON files and include locally stored images.
+The APK is currently an early development build. It contains a local game library with status tracking and personal notes. More features are being ported from the original project specification.
 
-## Current implementation
-- Game library with statuses, platforms, metadata, artwork and personal notes.
-- Search, filters and sorting.
-- Game workspace with overview, progress checklists, journal, gallery, maps, price history and timeline.
-- Manual collections.
-- JSON backup and restore, including image data.
-- Dark and light appearance.
-- Offline shell caching through a service worker.
+## Technology
 
-## Known limitations
-- RAWG metadata integration and automatic price providers are not implemented.
-- Journal uses plain text rather than Markdown or rich text.
-- Dashboard customization and grid/list switching are not implemented yet.
-- Collections are managed through comma-separated names on each game.
-- Browser-level functional testing is still required before relying on this application for important data. Export backups regularly.
+- Kotlin and Jetpack Compose for the native interface.
+- SQLite for on-device game records.
+- No account or cloud service required for core use.
+- GitHub Actions for APK builds; no Android Studio or local build setup is required for testing.
+
+## Previous PWA implementation
+
+The earlier HTML/CSS/JavaScript PWA is preserved on the `pwa-reference` branch. The current `main` branch is the native Android project.
+
+## Development status
+
+This is an early foundation, not a feature-complete release. Progress tracking, journal, gallery, maps, price history, collections, image handling, and JSON backup/restore still need to be implemented and tested. Do not rely on it as the only copy of important gaming data yet.
